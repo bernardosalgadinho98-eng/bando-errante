@@ -110,6 +110,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:syste
 #menu .logo{font-size:46px;font-weight:900;line-height:.95;color:#f6c344;letter-spacing:2px;text-shadow:0 4px 0 #6a4300,0 0 30px #000,0 0 60px #000;animation:float 4s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-6px)}}
 #menu .msub{margin-top:10px;display:inline-block;background:#000a;border:1px solid #f6c34466;border-radius:20px;padding:5px 14px;font-size:13px;font-weight:700;color:#ffe9b0}
+.inst{width:100%;max-width:440px;border:none;border-radius:12px;padding:11px;margin-bottom:10px;background:linear-gradient(#5ee08a,#1f9d4c);border-bottom:4px solid #14532d;color:#04260f;font-weight:900;font-size:16px;letter-spacing:.5px}
+.steps{counter-reset:st;text-align:left}.steps div{counter-increment:st;background:#252c3d;border-radius:10px;padding:10px 10px 10px 42px;margin-bottom:6px;position:relative;font-size:14px;line-height:1.4}.steps div::before{content:counter(st);position:absolute;left:10px;top:9px;width:22px;height:22px;border-radius:50%;background:#f6c344;color:#2a1800;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:13px}
+a.buy{display:block;text-align:center;text-decoration:none}
 .prof{width:100%;max-width:440px;display:flex;gap:10px;align-items:center;background:#1a1f2ce6;border:1px solid #fff2;border-radius:16px;padding:10px;margin-bottom:10px}
 .prof img{width:58px;height:58px;border-radius:12px;border:2px solid #f6c344;background:#11151f}
 .pinfo{flex:1;min-width:0}.pl{font-weight:900;font-size:16px}.pl small{color:#99a;font-weight:700;font-size:11px}
@@ -191,6 +194,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:syste
 <div id="over">DERROTADO<small>O Andarilho caiu...</small></div>
 <div id="menu">
   <div class="mtop"><div class="logo">BANDO<br>ERRANTE</div><div class="msub" id="mSub"></div></div>
+  <button class="inst" id="mInst" style="display:none">📲 INSTALAR O JOGO</button>
   <div class="prof" id="mProf"></div>
   <button class="play" id="mPlay"></button>
   <div class="mgrid">
@@ -1004,6 +1008,7 @@ function renderPanel(){let h='';const X='<button class="x" data-a="close">✕</b
     if(cur==='dia'){h+=canDaily()?`<div class="row" style="border:2px solid #f6c344;display:block;text-align:center"><div style="font-size:44px">🎁</div><b>Recompensa diária</b><div class="note" style="margin:6px 0">Sequência: ${S.streak} dia(s). Volte todo dia: quanto maior a sequência, mais gemas!</div><button class="buy gem wide" data-a="daily">PEGAR</button></div>`:`<div class="row" style="display:block;text-align:center"><div style="font-size:44px">✅</div><b>Já pegou hoje!</b><div class="note">Sequência: ${S.streak} dia(s). Volte amanhã.</div></div>`}
     else{h+=`<div class="note">${ACH.filter(a=>S.ach[a[0]]).length}/${ACH.length} conquistas · ⭐ ${totalStars()} estrelas</div>`;ACH.forEach(a=>{const got=S.ach[a[0]],ok=a[3]();h+=`<div class="row" style="${got?'opacity:.5':''}"><div class="ic">${got?'✅':ok?'🏆':'🔒'}</div><div class="tx"><b>${a[1]}</b><span>${a[2]}</span></div>${got?'':`<button class="buy gem" data-ach="${a[0]}" ${ok?'':'disabled'}>💎 ${a[4]}</button>`}</div>`})}}
   else if(panelOpen==='map'){h=mapSel!==null?faseHTML(mapSel):`<h2><span>Fases ${S.cycle?'· Ciclo '+(S.cycle+1):''}</span>${X}</h2><div class="note">⭐ ${totalStars()} estrelas. Toque numa fase para ver detalhes. Fases já vencidas podem ser repetidas para ganhar ouro e experiência.</div>`+mapHTML()}
+  else if(panelOpen==='install'){h=`<h2><span>📲 Instalar o jogo</span>${X}</h2>`+installHTML()}
   else if(panelOpen==='pause'){h=`<h2><span>⏸ Pausa</span>${X}</h2><div class="fhead" style="--c:${ZONES[CHP].g};--e:${ZONES[CHP].edge}"><div class="fic">${FASE_T[F.f].ic}</div><div><b>Fase ${faseName(F.i)} · ${ZONES[F.ch].n}</b><br><span>${faseTxt(F.ch,F.f)} (${F.p}/${F.n})</span></div></div>
     <button class="buy wide" data-a="close">▶ CONTINUAR</button>
     <div class="row" style="margin-top:8px"><div class="ic">🔊</div><div class="tx"><b>Som</b></div><button class="buy ${S.sound?'':'gray'}" data-a="snd">${S.sound?'LIGADO':'DESLIGADO'}</button></div>
@@ -1014,13 +1019,14 @@ function renderPanel(){let h='';const X='<button class="x" data-a="close">✕</b
     <div class="row"><div class="ic">🖥️</div><div class="tx"><b>Qualidade gráfica</b><span>Use "Leve" se o jogo travar</span></div><button class="buy ${QMAX>1?'':'gray'}" data-a="q">${QMAX>1?'ALTA':'LEVE'}</button></div>
     <div class="row"><div class="ic">📊</div><div class="tx"><b>Estatísticas</b><span>Tempo de jogo: ${Math.floor(mins/60)}h ${mins%60}min<br>Inimigos derrotados: ${fmt(S.kills)} · Elites: ${fmt(S.elites)}<br>Ouro total: ${fmt(S.tg)}<br>Heróis: ${nOwned()}/${HEROES.length} · Estrelas: ${totalStars()}<br>Fase mais longe: ${faseName(Math.min(S.prog,NFASES-1))} · Ciclo: ${S.cycle+1} · Invocações: ${S.summons}</span></div></div>
     <div class="row"><div class="ic">🎮</div><div class="tx"><span>Arraste o dedo para mover. AUTO caça e segue o objetivo sozinho (e usa a habilidade e poções). 🌀 Golpe Giratório acerta todos em volta. Fogueiras acesas curam. Fuja do círculo vermelho de chefes e capitães! Se o Andarilho cair, você perde a fase. Coroa dourada = Elite: mais forte, sempre deixa item. Cada capítulo tem 5 fases e termina com um chefe e um final de história.</span></div></div>
+    ${isApp()?'':'<button class="buy wide" style="background:linear-gradient(#5ee08a,#1f9d4c);border-bottom-color:#14532d" data-a="inst">📲 INSTALAR O JOGO</button>'}
     <button class="buy wide gray" data-a="reset">APAGAR PROGRESSO</button>`}
   if(h!==lastPanelHTML){const sc=$('pbox').scrollTop;$('pbox').innerHTML=h;$('pbox').scrollTop=sc;lastPanelHTML=h}}
 function equip(it){const old=S.eq[it.s];S.inv=S.inv.filter(x=>x.id!==it.id);if(old)S.inv.push(old);S.eq[it.s]=it;refreshStats()}
 function score(it){return Object.keys(it.st).reduce((s,k)=>s+it.st[k]*({dmg:1.2,hp:1,as:3,crit:3,def:3,gold:.5,xp:.5,regen:.3}[k]),0)*itemMul(it)}
 $('pbox').addEventListener('click',e=>{const b=e.target.closest('[data-a],[data-h],[data-u],[data-q],[data-skip],[data-tab],[data-it],[data-shop],[data-gshop],[data-ach],[data-fase]');if(!b||b.disabled)return;const a=b.dataset;
   if(a.a==='close'){closePanel();return}
-  if(a.fase!==undefined){mapSel=+a.fase}else if(a.a==='mback'){mapSel=null}else if(a.a==='play'){startFase(+a.i);return}else if(a.a==='cycle'){newCycle();return}else if(a.a==='quit'){quitFase();return}else
+  if(a.a==='inst'){doInstall();return}else if(a.a==='prompt'){doInstall();return}else if(a.fase!==undefined){mapSel=+a.fase}else if(a.a==='mback'){mapSel=null}else if(a.a==='play'){startFase(+a.i);return}else if(a.a==='cycle'){newCycle();return}else if(a.a==='quit'){quitFase();return}else
   if(a.tab){const[p,t]=a.tab.split(':');tab[p]=t;detail=null;selItem=null;$('pbox').scrollTop=0}
   else if(a.a==='back')detail=null;else if(a.a==='iback')selItem=null;
   else if(a.h)detail=a.h;
@@ -1063,6 +1069,28 @@ function start(){try{const q=parseFloat(localStorage.getItem('bando_q'));if(q){Q
   if(canDaily())setTimeout(()=>toast('🎁 Recompensa diária disponível em Conquistas!'),2200);
   if(!running){running=true;requestAnimationFrame(t=>{last=t;loop(t)})}}
 $('bPause').onclick=()=>openPanel('pause');
+/* ============ INSTALAR ============ */
+const SITE='https://bernardosalgadinho98-eng.github.io/bando-errante/',APK='https://github.com/bernardosalgadinho98-eng/bando-errante/releases/download/android/BandoErrante.apk';
+let instEvt=null;
+function isApp(){try{return!!window.Capacitor||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true}catch(e){return false}}
+const isIOS=()=>/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isAndroid=()=>/Android/i.test(navigator.userAgent);
+const onSite=()=>location.hostname.endsWith('github.io');
+function updInst(){$('mInst').style.display=isApp()?'none':''}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;updInst();if(panelOpen==='install'){lastPanelHTML='';renderPanel()}});
+addEventListener('appinstalled',()=>{instEvt=null;toast('✅ Jogo instalado! Procure o ícone na tela inicial.');closePanel();updInst()});
+async function doInstall(){if(instEvt){const e=instEvt;instEvt=null;try{e.prompt();const r=await e.userChoice;if(r.outcome!=='accepted'){instEvt=e}}catch(_){}updInst();return}openPanel('install')}
+$('mInst').onclick=doInstall;
+function installHTML(){let h='';
+  if(instEvt)h+=`<button class="buy wide" style="background:linear-gradient(#5ee08a,#1f9d4c);border-bottom-color:#14532d" data-a="prompt">📲 INSTALAR AGORA</button><div class="note" style="text-align:center;margin:6px 0 12px">Toque e confirme. O jogo vira um ícone na tela inicial, abre em tela cheia e funciona sem internet.</div>`;
+  if(isIOS()){h+=onSite()?`<div class="sec">iPhone / iPad (Safari)</div><div class="steps"><div>Toque no botão <b>Compartilhar</b> (o quadrado com a seta para cima), na barra do Safari.</div><div>Role a lista e toque em <b>Adicionar à Tela de Início</b>.</div><div>Toque em <b>Adicionar</b>. O ícone do Bando Errante aparece na tela inicial.</div></div>`
+      :`<div class="steps"><div>Abra o site do jogo no <b>Safari</b>:</div></div><a class="buy wide" href="${SITE}" target="_blank" rel="noopener">ABRIR O SITE DO JOGO</a><div class="note" style="margin-top:8px">Lá, toque em Compartilhar e depois em <b>Adicionar à Tela de Início</b>.</div>`}
+  else{h+=`<div class="sec">Android: aplicativo (APK)</div><a class="buy wide" href="${APK}" target="_blank" rel="noopener">⬇️ BAIXAR O APK</a>
+      <div class="steps" style="margin-top:8px"><div>Abra o arquivo <b>BandoErrante.apk</b> quando o download terminar.</div><div>Se aparecer "fonte desconhecida", toque em <b>Configurações</b> e ative <b>Permitir desta fonte</b>.</div><div>Volte e toque em <b>Instalar</b>. Se o Play Protect avisar, toque em <b>Instalar mesmo assim</b>.</div></div>`;
+    if(!instEvt)h+=onSite()?`<div class="sec">Ou pelo navegador (Chrome)</div><div class="steps"><div>Toque nos <b>três pontinhos ⋮</b>, no canto de cima do Chrome.</div><div>Toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</div></div>`
+      :`<div class="sec">Ou pelo navegador</div><a class="buy wide gray" href="${SITE}" target="_blank" rel="noopener">ABRIR O SITE DO JOGO</a><div class="note" style="margin-top:6px">No site, use o botão de instalar do próprio jogo.</div>`}
+  h+=`<div class="note" style="margin-top:12px">O progresso fica salvo em cada lugar onde você joga (app, site e Claude), separadamente.</div>`;return h}
+updInst();
 addEventListener('keydown',e=>{if(e.key==='Escape'&&MODE==='play'){if(panelOpen)closePanel();else openPanel('pause')}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){save();if(MODE==='play'&&!panelOpen)openPanel('pause')}});
 document.addEventListener("pointerdown",()=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume()}catch(e){}},{passive:true});
