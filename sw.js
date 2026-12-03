@@ -1,5 +1,5 @@
 // Guarda o jogo no celular para abrir rápido e funcionar sem internet.
-const CACHE = 'bando-errante-v6';
+const CACHE = 'bando-errante-v7';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
