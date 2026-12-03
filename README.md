@@ -14,16 +14,19 @@ Recrute 20 heróis, junte itens, compre elixires, acenda fogueiras e derrote os 
 
 ## O que tem no jogo
 
-- Campanha com 7 capítulos e 35 fases. Cada fase tem um objetivo (derrotar inimigos, acender fogueiras, caçar Elites, derrotar o Capitão ou o Chefe), vitória ou derrota e até 3 estrelas
-- Cada capítulo termina com um chefe e um final de história; depois do último, o Ciclo 2 (Pesadelo) recomeça tudo mais difícil
-- Dificuldade que cresce fase a fase: dá para perder, e é preciso treinar o bando, comprar melhorias e equipar itens
-- Bando de até 7 heróis, entre 20 (Comum, Raro, Épico, Lendário), recrutados no mapa de cada capítulo ou na Taverna
-- Itens com 4 tipos (arma, armadura, amuleto e anel), raridades e ferreiro até +10
-- Loja com 10 melhorias, 8 consumíveis e itens especiais pagos com gemas
-- Menu principal, mapa de fases, pausa, Golpe Giratório, poções, 28 conquistas e recompensa diária
+- **Campanha:** 8 capítulos e 40 fases, cada uma com objetivo, vitória ou derrota e até 3 estrelas; cada capítulo termina com um chefe e um final de história
+- **Modos para depois de zerar:** Arena de Sobrevivência (ondas sem fim), Torre Infinita (andares cada vez mais difíceis), Desafio Diário (regras novas todo dia) e Desafio dos Chefes (os 8 chefes seguidos)
+- **24 heróis** (bando de até 7), recrutados no mapa ou na Taverna
+- **10 pets** com bônus, ataques e níveis, chocados em ovos
+- **10 skins** para o Andarilho, algumas com rastro brilhante
+- **Inimigos variados:** atiradores, explosivos, curandeiros, fantasmas, golens, olhos voadores, Elites, Capitães, chefes que enfurecem e o Goblin Dourado
+- **13 mapas:** 8 da campanha e 5 de modos (Coliseu, Cripta, Floresta Encantada, Vulcão)
+- Itens com raridades e ferreiro, loja de melhorias e elixires, combos, conquistas, recompensa diária, música e cópia de segurança do progresso
+- **Loja Premium** com pacotes e gemas por dinheiro real (Pix e cartão via Mercado Pago). Para ativar, siga `servidor/LEIA-ME.md`
 
 ## Arquivos
 
 - `index.html`: o jogo inteiro
 - `manifest.json` e `sw.js`: permitem instalar e jogar sem internet
 - `.github/workflows/apk.yml`: gera o APK automaticamente a cada atualização
+- `servidor/`: servidor de pagamentos (Cloudflare Worker + Mercado Pago) e o guia para ativar
