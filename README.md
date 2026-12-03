@@ -14,12 +14,13 @@ Recrute 20 heróis, junte itens, compre elixires, acenda fogueiras e derrote os 
 
 ## O que tem no jogo
 
-- 20 heróis (Comum, Raro, Épico, Lendário), com recrutamento no mapa e na Taverna
-- 7 regiões: Clareira Verde, Bosque Sombrio, Pântano Podre, Ruínas Antigas, Picos Gelados, Deserto de Cinzas e Terras Malditas
-- 7 chefes com ataque em área e inimigos Elite que sempre deixam itens
+- Campanha com 7 capítulos e 35 fases. Cada fase tem um objetivo (derrotar inimigos, acender fogueiras, caçar Elites, derrotar o Capitão ou o Chefe), vitória ou derrota e até 3 estrelas
+- Cada capítulo termina com um chefe e um final de história; depois do último, o Ciclo 2 (Pesadelo) recomeça tudo mais difícil
+- Dificuldade que cresce fase a fase: dá para perder, e é preciso treinar o bando, comprar melhorias e equipar itens
+- Bando de até 7 heróis, entre 20 (Comum, Raro, Épico, Lendário), recrutados no mapa de cada capítulo ou na Taverna
 - Itens com 4 tipos (arma, armadura, amuleto e anel), raridades e ferreiro até +10
-- Loja com 10 melhorias, 8 consumíveis (poções e elixires) e itens especiais pagos com gemas
-- Golpe Giratório, poções de cura, missões, 26 conquistas, recompensa diária e Ciclos sem fim
+- Loja com 10 melhorias, 8 consumíveis e itens especiais pagos com gemas
+- Menu principal, mapa de fases, pausa, Golpe Giratório, poções, 28 conquistas e recompensa diária
 
 ## Arquivos
 
