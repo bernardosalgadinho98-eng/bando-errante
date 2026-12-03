@@ -1,0 +1,56 @@
+name: Gerar APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Montar o app Android
+        run: |
+          mkdir -p build/www
+          cp index.html manifest.json sw.js icon-192.png icon-512.png build/www/
+          cd build
+          npm init -y > /dev/null
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npx cap init "Bando Errante" com.bandoerrante.jogo --web-dir www
+          npx cap add android
+          # Tela sempre em pé
+          sed -i 's/android:name=".MainActivity"/android:name=".MainActivity" android:screenOrientation="portrait"/' android/app/src/main/AndroidManifest.xml
+          # Ícone do jogo
+          rm -rf android/app/src/main/res/mipmap-anydpi-v26
+          cp -r ../android-icons/* android/app/src/main/res/
+          npx cap sync android
+
+      - name: Compilar
+        run: |
+          cd build/android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../../BandoErrante.apk
+
+      - name: Publicar o APK para download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete android --yes --cleanup-tag || true
+          gh release create android BandoErrante.apk \
+            --title "Bando Errante para Android" \
+            --notes "Baixe o arquivo BandoErrante.apk no celular e abra para instalar."
