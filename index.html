@@ -1364,7 +1364,7 @@ function modesHTML(){let h='';MODES.forEach(M=>{const open=modeOpen(M.id);let re
 /* ============ LOJA PREMIUM ============ */
 // Endereço do servidor de pagamentos (Mercado Pago). Vazio = compras com dinheiro real desativadas.
 const PAY_URL='';
-// Modo teste: enquanto não houver servidor de pagamento, tocar no pacote entrega os itens de graça. Para desligar, troque true por false.
+// Enquanto não houver servidor de pagamento, tocar no pacote entrega os itens direto. Para exigir pagamento, troque true por false.
 const FREE_SHOP=true;
 const PACKS=[
 {id:'inic',n:'Pacote Iniciante',ic:'🎁',price:'R$ 7,90',gems:300,pet:'dragao',skin:'sombra',once:1,tag:'OFERTA ÚNICA',d:'300 💎 + pet Dragãozinho + skin Lâmina Sombria'},
@@ -1379,7 +1379,7 @@ const PACKS=[
 ];
 const PKD={};PACKS.forEach(p=>PKD[p.id]=p);
 const vipOn=()=>S.vipUntil>Date.now();
-function premiumHTML(){let h=!PAY_URL&&FREE_SHOP?`<div class="row" style="border:2px solid #7dff8a"><div class="ic">🧪</div><div class="tx"><b>Modo teste ativo</b><span>Por enquanto, tocar no pacote entrega os itens de graça. Os preços já ficam prontos para quando o pagamento for ativado.</span></div></div>`:`<div class="note">Compras com dinheiro real, por Pix ou cartão. Os itens chegam no jogo assim que o pagamento é confirmado.</div>`;
+function premiumHTML(){let h=`<div class="note">Compras com dinheiro real, por Pix ou cartão. Os itens chegam no jogo assim que o pagamento é confirmado.</div>`;
   if(vipOn())h+=`<div class="row" style="border:2px solid #ffd23a"><div class="ic">⭐</div><div class="tx"><b>Passe do Aventureiro ativo</b><span>Até ${new Date(S.vipUntil).toLocaleDateString('pt-BR')}</span></div></div>`;
   const pend=Object.keys(S.pending).length;if(pend)h+=`<div class="row" style="border:2px solid #4aa3ff"><div class="ic">⏳</div><div class="tx"><b>${pend} compra(s) aguardando confirmação</b><span>Assim que o pagamento for aprovado, os itens chegam sozinhos.</span></div><button class="buy gray" data-a="paycheck">VERIFICAR</button></div>`;
   h+='<div class="sec">Ofertas</div>';PACKS.filter(p=>!p.id.startsWith('g')).forEach(p=>{const got=p.once&&S.packs[p.id];
@@ -1387,7 +1387,7 @@ function premiumHTML(){let h=!PAY_URL&&FREE_SHOP?`<div class="row" style="border
   h+='<div class="sec">Gemas</div><div class="gemgrid">';PACKS.filter(p=>p.id.startsWith('g')).forEach(p=>{h+=`<div class="gemc" data-pack="${p.id}">${p.tag?`<span class="ptag">${p.tag}</span>`:''}<div class="gi">${'💎'.repeat(Math.min(5,1+PACKS.filter(x=>x.id.startsWith('g')).indexOf(p)))}</div><b>${fmt(p.gems)} 💎</b><div class="gp">${p.price}</div></div>`});
   return h+'</div>'}
 async function buyPack(id){const p=PKD[id];if(!p)return;if(p.once&&S.packs[id]){toast('Você já tem este pacote');return}
-  if(!PAY_URL){if(FREE_SHOP){deliverPack(id);toast('🧪 Modo teste: recebido sem cobrança');return}openPanel('payinfo');return}
+  if(!PAY_URL){if(FREE_SHOP){deliverPack(id);return}openPanel('payinfo');return}
   try{toast('Abrindo o pagamento...');const r=await fetch(PAY_URL+'/criar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pack:id,pid:S.pid})});const j=await r.json();if(!j.url||!j.ref)throw 0;
     S.pending[j.ref]={pack:id,t:Date.now()};save();window.open(j.url,'_blank')}catch(e){toast('Não foi possível abrir o pagamento. Verifique a internet.')}}
 let payBusy=false;

@@ -1,8 +1,7 @@
 name: Gerar APK
 
+# Só roda quando for iniciado manualmente na aba Actions do GitHub.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
